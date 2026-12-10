@@ -1,7 +1,7 @@
 #ifndef PUZZLE_HUNT_HUD_HPP
 #define PUZZLE_HUNT_HUD_HPP
 
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cstdio>
 #include <cmath>
 #include <algorithm>

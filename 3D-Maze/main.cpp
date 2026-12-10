@@ -1,4 +1,4 @@
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <algorithm>
 #include <cstring>
 #include <cstdlib>
@@ -211,9 +211,12 @@ static void specialDown(int key, int x, int y) {
     if (key >= 0 && key < 256) {
         g_ctx.specialKeyStates[key] = true;
     }
+#ifdef GLUT_KEY_SHIFT_L
     if (key == GLUT_KEY_SHIFT_L || key == GLUT_KEY_SHIFT_R) {
         g_ctx.shiftHeld = true;
-    } else {
+    } else
+#endif
+    {
         g_ctx.shiftHeld = (glutGetModifiers() & GLUT_ACTIVE_SHIFT) != 0;
     }
 
@@ -232,9 +235,12 @@ static void specialUp(int key, int x, int y) {
     if (key >= 0 && key < 256) {
         g_ctx.specialKeyStates[key] = false;
     }
+#ifdef GLUT_KEY_SHIFT_L
     if (key == GLUT_KEY_SHIFT_L || key == GLUT_KEY_SHIFT_R) {
         g_ctx.shiftHeld = false;
-    } else {
+    } else
+#endif
+    {
         g_ctx.shiftHeld = (glutGetModifiers() & GLUT_ACTIVE_SHIFT) != 0;
     }
 }

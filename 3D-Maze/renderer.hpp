@@ -1,7 +1,7 @@
 #ifndef MAZE_RENDERER_HPP
 #define MAZE_RENDERER_HPP
 
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cmath>
 #include <algorithm>
 #include "types.hpp"
@@ -181,7 +181,7 @@ inline void renderKeys(const GameContext& ctx) {
         glPushMatrix();
         glTranslatef(0.0f, 0.02f, 0.0f);
         glRotatef(90.0f, 1.0f, 0.0f, 0.0f);
-        glutSolidCylinder(0.016, 0.19, 10, 2);
+        drawSolidCylinder(0.016, 0.19, 10, 2);
         glPopMatrix();
 
         // Key Bit / Teeth
@@ -246,7 +246,7 @@ inline void renderTorches(const GameContext& ctx) {
         glPushMatrix();
         glTranslatef(sconceX, 0.74f, sconceZ);
         glRotatef(-90.0f, 1.0f, 0.0f, 0.0f);
-        glutSolidCylinder(0.018, 0.11, 8, 1);
+        drawSolidCylinder(0.018, 0.11, 8, 1);
         glPopMatrix();
 
         // Two-layer animated flame

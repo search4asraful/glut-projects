@@ -1,7 +1,7 @@
 #ifndef PUZZLE_HUNT_TEXTURES_HPP
 #define PUZZLE_HUNT_TEXTURES_HPP
 
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cstdint>
 #include <cmath>
 #include <algorithm>

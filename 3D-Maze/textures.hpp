@@ -1,7 +1,7 @@
 #ifndef MAZE_TEXTURES_HPP
 #define MAZE_TEXTURES_HPP
 
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cstdlib>
 #include <cstdint>
 #include <cmath>

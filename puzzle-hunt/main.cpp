@@ -1,10 +1,11 @@
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cmath>
 #include <cstring>
 #include <ctime>
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
+#include <cstdlib>
 
 #include "types.hpp"
 #include "textures.hpp"

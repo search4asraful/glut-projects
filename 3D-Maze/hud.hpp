@@ -1,7 +1,7 @@
 #ifndef MAZE_HUD_HPP
 #define MAZE_HUD_HPP
 
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cmath>
 #include <cstdio>
 #include <cstring>

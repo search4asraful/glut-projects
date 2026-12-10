@@ -1,7 +1,7 @@
 #ifndef PUZZLE_HUNT_RENDERER_HPP
 #define PUZZLE_HUNT_RENDERER_HPP
 
-#include <GL/freeglut.h>
+#include "gl_compat.hpp"
 #include <cmath>
 #include <algorithm>
 #include "types.hpp"
@@ -279,7 +279,7 @@ inline void renderRoomShell(const GameContext& ctx) {
     glPushMatrix();
     glTranslatef(0.0f, h - 0.48f, 0.0f);
     glRotatef(-90.0f, 1, 0, 0);
-    glutSolidCylinder(0.024, 0.48, 8, 1);
+    drawSolidCylinder(0.024, 0.48, 8, 1);
     glPopMatrix();
 
     glColor3f(0.55f, 0.44f, 0.20f);
@@ -300,7 +300,7 @@ inline void renderRoomShell(const GameContext& ctx) {
         glPushMatrix();
         glTranslatef(cx, h - 0.48f, cz);
         glRotatef(-90.0f, 1, 0, 0);
-        glutSolidCylinder(0.018, 0.12, 8, 1);
+        drawSolidCylinder(0.018, 0.12, 8, 1);
         glPopMatrix();
         // Candle flame
         glMaterialfv(GL_FRONT, GL_EMISSION, flameEm);
@@ -431,9 +431,9 @@ inline void renderProp(const GameContext& ctx, const RoomProp& p) {
             glPushMatrix();
             glTranslatef(0.22f, 1.24f, 0.0f);
             glRotatef(-28.0f, 1.0f, 0.0f, 0.0f);
-            glutSolidCylinder(0.058, 0.42, 12, 2);
+            drawSolidCylinder(0.058, 0.42, 12, 2);
             glTranslatef(0.0f, 0.0f, 0.42f);
-            glutSolidCylinder(0.036, 0.18, 10, 2);
+            drawSolidCylinder(0.036, 0.18, 10, 2);
             glPopMatrix();
             break;
         }
@@ -453,7 +453,7 @@ inline void renderProp(const GameContext& ctx, const RoomProp& p) {
             glColor3f(0.92f, 0.88f, 0.76f);
             glPushMatrix();
             glTranslatef(0.0f, 1.56f, 0.23f);
-            glutSolidCylinder(0.15, 0.02, 16, 1);
+            drawSolidCylinder(0.15, 0.02, 16, 1);
             glPopMatrix();
             break;
         }
@@ -517,27 +517,27 @@ inline void renderHuntObjects(const GameContext& ctx) {
                 glRotatef(-90.0f, 1, 0, 0);
                 glutSolidCone(0.070, 0.09, 14, 2);
                 glTranslatef(0, 0, 0.07f);
-                glutSolidCylinder(0.020, 0.08, 10, 1);
+                drawSolidCylinder(0.020, 0.08, 10, 1);
                 glTranslatef(0, 0, 0.13f);
                 glRotatef(180.0f, 1, 0, 0);
                 glutSolidCone(0.085, 0.11, 14, 2);
                 glPopMatrix();
                 break;
             case ART_CHRONO:
-                glutSolidCylinder(0.095, 0.032, 16, 1);
+                drawSolidCylinder(0.095, 0.032, 16, 1);
                 glutSolidTorus(0.014, 0.105, 8, 18);
                 break;
             case ART_VIAL:
                 glPushMatrix();
                 glRotatef(-90.0f, 1, 0, 0);
-                glutSolidCylinder(0.050, 0.14, 12, 2);
+                drawSolidCylinder(0.050, 0.14, 12, 2);
                 glTranslatef(0, 0, 0.14f);
-                glutSolidCylinder(0.028, 0.035, 10, 1);
+                drawSolidCylinder(0.028, 0.035, 10, 1);
                 glPopMatrix();
                 break;
             case ART_COMPASS:
                 glutSolidTorus(0.018, 0.095, 10, 18);
-                glutSolidCylinder(0.085, 0.025, 14, 1);
+                drawSolidCylinder(0.085, 0.025, 14, 1);
                 glScalef(0.14f, 0.035f, 0.025f);
                 glutSolidCube(1.0);
                 break;
