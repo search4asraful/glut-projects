@@ -1,0 +1,48 @@
+# Compiled binaries and object files
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.dSYM/
+3D-Maze/3d_maze
+
+# Build directories (Code::Blocks, CMake, etc.)
+bin/
+obj/
+build/
+out/
+dist/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile.in
+
+# Code::Blocks generated files (keep *.cbp project files tracked)
+*.depend
+*.layout
+*.bmarks
+
+# Runtime & game save files
+*.dat
+*.sav
+*.save
+*.log
+
+# IDE & editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+compile_commands.json
+.cache/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
